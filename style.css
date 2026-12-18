@@ -30,7 +30,7 @@
 :root {
   --ink: #000;
   --paper: #fff;   /* white used ON black bands */
-  --bg: #ece6d6;   /* page background: warm newsprint */
+  --bg: #ececea;   /* page background: neutral light gray */
   --pad: clamp(16px, 4.5vw, 44px);
   --cond: "Archivo", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
   --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
