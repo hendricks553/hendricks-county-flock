@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>ALPR half-sheet flier</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400;75..100,600;75..100,900&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  /* Two 5.5 x 8.5in half-sheets, side by side on one LANDSCAPE letter page.
+     Print at 100% scale, margins None. Cut down the middle. */
+  @page { size: 11in 8.5in; margin: 0; }
+
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  body{
+    font-family:"Archivo","Helvetica Neue",Arial,sans-serif;
+    font-variation-settings:"wdth" 87;
+    background:#d8d6cf; color:#000;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  .page{
+    width:11in; height:8.5in; margin:0 auto;
+    display:flex; background:#fff;
+  }
+  .card{
+    width:5.5in; height:8.5in;
+    padding:0.3in 0.32in 0.26in;
+    display:flex; flex-direction:column;
+    background:#fff;
+  }
+  .card + .card{ border-left:1px dashed #b9b9b4; }   /* cut line */
+
+  /* ---- eyebrow ---- */
+  .eyebrow{
+    border-top:2.5px solid #000; border-bottom:1.2px solid #000;
+    padding:2px 0; margin-bottom:7px;
+    display:flex; justify-content:space-between; align-items:center;
+    font-size:7pt; font-weight:600; letter-spacing:.05em; text-transform:uppercase;
+  }
+  .eyebrow .hit{ background:#000; color:#fff; padding:0 5px; }
+
+  /* ---- headline ---- */
+  h1{
+    background:#000; color:#fff;
+    font-size:31pt; font-weight:900; line-height:.86;
+    letter-spacing:-.014em; text-transform:uppercase;
+    padding:8px 9px 10px; margin-bottom:7px;
+  }
+  h1 .lo{ font-weight:600; }
+
+  .stand{ font-size:8.6pt; line-height:1.3; margin-bottom:8px; }
+  .stand b{ font-weight:900; }
+
+  /* ---- sections ---- */
+  section{ margin-bottom:7px; }
+  h2{
+    background:#000; color:#fff;
+    font-size:9.4pt; font-weight:900; text-transform:uppercase; letter-spacing:.005em;
+    padding:2px 7px 3px; margin-bottom:4px;
+    transform:skewX(-9deg); width:fit-content; max-width:100%;
+  }
+  h2 span{ display:block; transform:skewX(9deg); }
+  section p{ font-size:8.3pt; line-height:1.29; }
+  section p b{ font-weight:900; }
+
+  /* ---- action box ---- */
+  .act{
+    border:2px solid #000; padding:8px 9px; margin-top:1px;
+    display:grid; grid-template-columns:1fr 0.86in; gap:9px;
+  }
+  .act h3{ font-size:10pt; font-weight:900; text-transform:uppercase; margin-bottom:4px; }
+  .act ul{ list-style:none; }
+  .act li{ font-size:7.9pt; line-height:1.24; margin-bottom:3.5px; padding-left:9px; position:relative; }
+  .act li::before{ content:""; position:absolute; left:0; top:.4em; width:4.5px; height:4.5px; background:#000; }
+  .act li b{ font-weight:900; }
+  .act li i{ font-style:italic; font-weight:400; }
+  .qr{ text-align:center; }
+  .qr img{ width:0.82in; height:0.82in; display:block; image-rendering:pixelated; }
+  .qr .cap{
+    font-family:"IBM Plex Mono",monospace; font-size:6pt; font-weight:600;
+    text-transform:uppercase; letter-spacing:.03em; line-height:1.2; margin-top:3px;
+  }
+
+  /* ---- footer ---- */
+  footer{ margin-top:auto; padding-top:6px; }
+  .srcs{
+    font-family:"IBM Plex Mono",monospace; font-size:5.7pt; font-weight:400;
+    text-transform:uppercase; letter-spacing:.03em; line-height:1.3;
+    padding-bottom:4px; border-bottom:2.5px solid #000; margin-bottom:4px;
+  }
+  .foot2{
+    display:flex; justify-content:space-between; gap:10px;
+    font-family:"IBM Plex Mono",monospace; font-size:5.9pt; font-weight:600;
+    text-transform:uppercase; letter-spacing:.035em; line-height:1.3;
+  }
+  .foot2 span:last-child{ text-align:right; }
+
+  /* ---- screen only ---- */
+  .note{
+    max-width:11in; margin:18px auto 10px; padding:0 4px;
+    font-family:"IBM Plex Mono",monospace; font-size:11px; line-height:1.55; color:#33332f;
+  }
+  .note b{ color:#000; }
+  .page{ box-shadow:0 2px 18px rgba(0,0,0,.26); margin-bottom:26px; }
+  @media print{
+    body{ background:#fff; }
+    .note{ display:none; }
+    .page{ box-shadow:none; margin:0; }
+  }
+</style>
+</head>
+<body>
+
+<div class="note">
+  <b>To print:</b> Ctrl/Cmd+P &rarr; Layout <b>Landscape</b> &middot; Paper <b>Letter</b> &middot; Scale <b>100%</b> (not "fit to page") &middot; Margins <b>None</b> &middot; uncheck <b>Headers and footers</b> (that's what was printing the date and URL at the top). Then cut down the dashed center line for two 5.5&times;8.5in half-sheets. This note does not print.
+</div>
+
+<div class="page">
+  <div class="card" id="card">
+  <div class="eyebrow">
+    <span>U.S. Const. Amend. IV: <span class="hit">papers, and effects</span></span>
+    <span>No. 02</span>
+  </div>
+
+  <h1>You are being<br><span class="lo">followed.</span></h1>
+
+  <p class="stand">That black camera on the pole at the end of your street is an <b>automated license plate reader</b>. Flock Safety makes most of them. Here is what a year of audits and court records turned up.</p>
+
+  <section>
+    <h2><span>It logs every car. Yours too.</span></h2>
+    <p>Every vehicle that passes: plate, make, model, color, plus bumper stickers, dents, and racks. Stamped with time and place, uploaded to a searchable database. Flock says its network logs <b>about 20 billion scans a month</b>. One scan is nothing. Thousands map where you live, work, and worship, who you visit, and which doctor you see. No warrant required.</p>
+  </section>
+
+  <section>
+    <h2><span>One in three alerts was wrong.</span></h2>
+    <p>An <b>LAPD audit reviewed 498 stolen-vehicle alerts and found 161 of them wrong</b>, a 32.3% error rate. Mostly not bad reads. The hotlists were stale: recovered cars never cleared, outdated reports, uncorrected entries. Nobody catches that without an audit. Before August 2026, only about a third of Flock agencies had its automatic auditing turned on.</p>
+  </section>
+
+  <section>
+    <h2><span>Officers keep misusing it.</span></h2>
+    <p>The Washington Post counted <b>at least 50 officers</b> charged with or accused of misuse by August 2026, many tracking wives, exes, or women they wanted to meet. <b>Five Indianapolis officers were charged in September.</b> The first case surfaced while a Post reporter was asking about him. IMPD had no regular audits of searches before that. Its audit then found four more.</p>
+  </section>
+
+  <section>
+    <h2><span>And it&rsquo;s wide open.</span></h2>
+    <p>Researchers found <b>60+ Flock video cameras live-streaming to the open internet with no password</b>. Anyone could watch, pull a month of archived video, even change settings. Passwords for <b>at least 35 Flock customer accounts</b> turned up in stolen-data dumps, and a researcher found Flock logins offered on a Russian cybercrime forum.</p>
+  </section>
+
+  <div class="act">
+    <div>
+      <h3>Still care? Do this.</h3>
+      <ul>
+        <li><b>Map the cameras near you:</b> DeFlock.me</li>
+        <li><b>Check if your plate was searched:</b> HaveIBeenFlocked.com</li>
+        <li><b>Indiana has no law on how police keep, share, or audit this data.</b> Indianapolis is writing public reporting rules now. Ask your town: who outside the department reads the search logs?</li>
+        <li><b>Sign for statewide limits:</b> eyesoffindiana.org/petition <i>(not affiliated)</i></li>
+      </ul>
+    </div>
+    <div class="qr">
+      <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAASIAAAEiAQAAAAB1xeIbAAAB10lEQVR4nO2aTY6cMBCFv4otZWmkOUAfhb5BjhTlZnCUHGAkvGzJrZdFmf5ZTTYemsZeIECfxJMpVz0XmPh6zD/+A4JOdWpHVLY6zjnC7OeR9W7cStchqCBJEqSLMS4gLcAoyc9eWv3eqRreAPNJMjsVfEGcN9X13lR8vMgDBrGIHMu2uo5IaQLMhu974nEpj/vVaIbCuHysl0lA3kbXUairGxoA7Aw8Op5hO13vTqGHsQRBKk/3JGl6VfW7p3IEclyzfI4wD7e1kLu/b0V5jDOquKvXlAqQqrXXlHrct6JqrZ2HT8yLK0HMvwBSiTYu2+g6AlVz+0S1l5AkxiVIU5J8BfS4b0JFyAOCUKwerpH5dDFI14jvsl5V/b4p3N2MS83tNeQJbnt6vm9I1VoLwQtuHanmIW+o9blvQq1znwproFfHA4Se71tSD/1iTzdauM09Pe5bUs/7WvDEU99C6PvaltRTjC+3V+H1t899c+r+3Uqyc47YGdDkTbbeU2hL1SnOZvpzuhje2xzwtfDq6vdKVX9fPaZWVw/4DhdCzznfRJkNV7PfXnCvVltr2+t6R4q7nfFm5pRK3eH66P6+KXXv1f8U49/18/koqffvG1LW/wns1AGpf7nEX71LIVeXAAAAAElFTkSuQmCC" alt="QR to deflock.me">
+      <div class="cap">Map your<br>block</div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="srcs">Sources: LAPD Office of the Inspector General, July 2026 &middot; Washington Post, Aug. 2026 &middot; IMPD, Marion Co. Prosecutor, WFYI, Sept.&ndash;Dec. 2026 &middot; 404 Media, Dec. 2025 &middot; Sen. Wyden and Rep. Krishnamoorthi letter to the FTC, Nov. 2025</div>
+    <div class="foot2">
+      <span>Printed by a neighbor. Not a candidate, vendor, or any group linked here.</span>
+      <span>Verify everything &middot; Copy &amp; share freely &middot; 2026</span>
+    </div>
+  </footer>
+</div>
+</div>
+
+<script>
+  // The second half-sheet is a copy of the first, so you only ever edit one.
+  // Delete this script and paste a second <div class="card"> if you'd rather
+  // have two different fliers on the sheet.
+  var first = document.getElementById('card');
+  var copy = first.cloneNode(true);
+  copy.removeAttribute('id');
+  first.parentNode.appendChild(copy);
+</script>
+
+</body>
+</html>
